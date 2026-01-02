@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Claude Skills 知识库索引</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 简单的过渡效果 */
+        .skill-card {
+            transition: all 0.3s ease-in-out;
+        }
+        /* 用于搜索高亮 */
+        .highlight {
+            background-color: #fef3c7; /* Tailwind yellow-200 */
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: 'hsl(0 0% 100%)',
+                        foreground: 'hsl(20 14.3% 4.1%)',
+                        card: 'hsl(0 0% 100%)',
+                        'card-foreground': 'hsl(20 14.3% 4.1%)',
+                        primary: 'hsl(24.6 95% 53.1%)',
+                        'primary-foreground': 'hsl(60 9.1% 97.8%)',
+                        'muted-foreground': 'hsl(25 5.3% 44.7%)',
+                        border: 'hsl(20 5.9% 90%)',
+                    },
+                    borderRadius: {
+                        lg: `0.5rem`,
+                        md: `calc(0.5rem - 2px)`,
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-foreground antialiased">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-6xl">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold tracking-tight lg:text-5xl">GitHub Claude Skills 知识库索引</h1>
+            <p class="mt-4 text-lg text-muted-foreground">一个可搜索的精选技能库，用于快速定位和组合 Claude 技能。</p>
+        </header>
+
+        <!-- Search Box -->
+        <div class="mb-10 sticky top-4 z-10">
+            <input type="text" id="search-box" placeholder="🔍 在此搜索技能，如: scientific, TDD, n8n..."
+                   class="w-full p-4 border border-border rounded-lg shadow-md focus:ring-2 focus:ring-primary focus:outline-none transition">
+        </div>
+
+        <main id="skill-container" class="space-y-12">
+            <!-- Sections will be populated here -->
+        </main>
+
+        <footer class="text-center mt-16 text-sm text-muted-foreground">
+            <p>该索引由 AI 根据用户提供的信息动态生成。</p>
+            <p>最后更新于: <span id="updateTime"></span></p>
+        </footer>
+    </div>
+
+    <script>
+        const skillsData = [
+            {
+                category: "一、 技能聚合索引 (Awesome Lists)",
+                description: "这类仓库是寻找和发现新技能的最佳起点，是其他所有技能库的目录。",
+                items: [
+                    {
+                        title: "ComposioHQ/awesome-claude-skills",
+                        url: "https://github.com/ComposioHQ/awesome-claude-skills",
+                        desc: "一个 'Awesome List' (精选列表)，也是最核心的入口。它汇集了社区中大部分高质量的 Claude Skills，并按功能进行了清晰的分类。",
+                        details: "分类包括: 文档处理、开发与代码工具、数据分析、商业与市场、写作、创意媒体、生产力工具等。",
+                        usage: "当您需要某个领域的通用技能时，我会首先参考这个列表来定位最合适的工具集。",
+                        keywords: "awesome list index directory composiohq behisecc voltagent travisvn"
+                    }
+                ]
+            },
+            {
+                category: "二、 核心与通用技能库",
+                description: "这些是基础的、经过实战检验的技能集合，提供了强大的通用开发能力。",
+                items: [
+                    {
+                        title: "obra/superpowers",
+                        url: "https://github.com/obra/superpowers/tree/main/skills",
+                        desc: "一个为 Claude Code 设计的核心技能库，被社区广泛认为是“实战检验”过的必备工具。提供了从构思到执行的完整工作流。",
+                        details: "核心技能: /brainstorm, /write-plan, /execute-plan, TDD (测试驱动开发), 系统调试, Git工作流等。",
+                        usage: "在进行软件开发、调试或需要结构化解决复杂问题时，我会优先调用此库中的工作流技能。",
+                        keywords: "obra superpowers core tdd test driven development plan execute brainstorm git"
+                    },
+                    {
+                        title: "mrgoonie/claudekit-skills",
+                        url: "https://github.com/mrgoonie/claudekit-skills/tree/main/.claude/skills",
+                        desc: "一个大型、组织良好的综合技能库，提供了大量即用型技能。",
+                        details: "核心领域: 前/后端开发 (frontend, backend), DevOps, 数据库 (databases), 媒体处理 (media-processing), Shopify, Mermaid 图表生成等。",
+                        usage: "当您需要特定技术栈（如 Web 开发、DevOps）的即用型技能时，我会在这里寻找。",
+                        keywords: "mrgoonie claudekit frontend backend devops database media shopify mermaid"
+                    }
+                ]
+            },
+            {
+                category: "三、 专业领域技能库",
+                description: "这些仓库专注于特定行业或专业领域，提供深度优化的解决方案。",
+                items: [
+                    {
+                        title: "K-Dense-AI/claude-scientific-skills",
+                        url: "https://github.com/K-Dense-AI/claude-scientific-skills",
+                        desc: "一个极其强大的科学研究技能库，包含超过 138 个专业技能，能将 Claude 变成一个“AI 科学家”。",
+                        details: "核心领域: 生物信息学 (Bioinformatics), 化学信息学 (Cheminformatics), 临床研究, 药物发现, 医疗影像, 机器学习等。",
+                        usage: "当您处理任何科学研究、数据分析、学术写作相关的任务时，这将是我的首选技能库。",
+                        keywords: "k-dense-ai scientific science bioinformatics cheminformatics drug discovery clinical machine learning"
+                    },
+                    {
+                        title: "huggingface/skills",
+                        url: "https://github.com/huggingface/skills",
+                        desc: "Hugging Face 官方出品，专注于 AI/ML 从业者的核心任务，并且设计为可跨多个 AI Agent（Claude, Codex, Gemini）使用。",
+                        details: "核心技能: 数据集创建 (hf_dataset_creator), 模型训练 (hf-llm-trainer), 模型评估, 论文发布。",
+                        usage: "在执行与 Hugging Face 生态相关的 AI/ML 任务时，我会使用这些官方技能以确保最佳实践。",
+                        keywords: "huggingface hf ai ml machine learning dataset trainer"
+                    },
+                    {
+                        title: "czlonkowski/n8n-skills",
+                        url: "https://github.com/czlonkowski/n8n-skills",
+                        desc: "一个高度特化的技能包，专用于教 AI 如何构建和管理 n8n (一个流行的工作流自动化工具) 的工作流。",
+                        details: "核心技能: n8n 表达式语法, 节点配置, 错误校验, 工作流模式。",
+                        usage: "当您需要创建或调试 n8n 自动化流程时，我会调用这个技能库。",
+                        keywords: "czlonkowski n8n workflow automation"
+                    },
+                    {
+                        title: "bear2u/my-skills",
+                        url: "https://github.com/bear2u/my-skills/tree/master/skills",
+                        desc: "一个个人技能集，主要侧重于前端开发和内容创作，部分内容为韩语环境优化。",
+                        details: "核心领域: Flutter 和 Next.js 项目初始化, 卡片新闻生成, Web 转 Markdown, 自动化工作记录 (workthrough)。",
+                        usage: "在处理前端项目初始化、内容抓取和自动化文档记录时，我会参考此处的实现。",
+                        keywords: "bear2u flutter next.js frontend korean"
+                    },
+                ]
+            },
+            {
+                category: "四、 元工具 (技能的创建工具)",
+                description: "这类工具用于创建和生成新的技能，是扩展能力的关键。",
+                items: [
+                    {
+                        title: "yusufkaraaslan/Skill_Seekers",
+                        url: "https://github.com/yusufkaraaslan/Skill_Seekers",
+                        desc: "一个强大的“元工具”，能够自动抓取文档网站、GitHub 仓库或 PDF，并将其转换成一个完整的 Claude Skill。",
+                        details: "核心功能: 自动化文档分析、代码与文档冲突检测、技能打包。",
+                        usage: "当您需要一个当前不存在的、针对特定库或框架的技能时，我可以利用这个工具的原理为您快速生成一个。",
+                        keywords: "yusufkaraaslan skill seekers meta tool generator creator"
+                    }
+                ]
+            }
+        ];
+
+        const skillContainer = document.getElementById('skill-container');
+
+        // Render data
+        skillsData.forEach(sectionData => {
+            const section = document.createElement('section');
+            section.innerHTML = `
+                <h2 class="text-3xl font-semibold tracking-tight border-b pb-2 mb-6">${sectionData.category}</h2>
+                <p class="text-muted-foreground mb-6">${sectionData.description}</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    ${sectionData.items.map(item => `
+                        <div class="skill-card border bg-card text-card-foreground rounded-lg shadow-sm p-6 flex flex-col hover:shadow-xl hover:border-primary" 
+                             data-keywords="${item.keywords} ${item.title.toLowerCase()}">
+                            <h3 class="text-xl font-semibold mb-2">
+                                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="hover:underline text-primary">
+                                    ${item.title} 🔗
+                                </a>
+                            </h3>
+                            <p class="mt-2 text-base">${item.desc}</p>
+                            <p class="mt-2 text-sm text-muted-foreground"><strong>核心:</strong> ${item.details}</p>
+                            <p class="mt-4 text-base text-amber-800 bg-amber-100 p-3 rounded-md flex-grow"><strong>我的用途:</strong> ${item.usage}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            skillContainer.appendChild(section);
+        });
+        
+        // Search functionality
+        const searchBox = document.getElementById('search-box');
+        const cards = document.querySelectorAll('.skill-card');
+
+        searchBox.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase().trim();
+
+            cards.forEach(card => {
+                const keywords = card.getAttribute('data-keywords');
+                if (searchTerm === '') {
+                    card.style.display = 'flex';
+                    card.classList.remove('opacity-25');
+                } else if (keywords.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                    card.classList.remove('opacity-25');
+                } else {
+                    card.style.display = 'flex'; // Keep it in the layout but fade it out
+                    card.classList.add('opacity-25');
+                }
+            });
+        });
+
+        document.getElementById('updateTime').textContent = new Date().toLocaleString('zh-CN');
+    </script>
+</body>
+</html>
