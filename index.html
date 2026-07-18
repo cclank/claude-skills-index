@@ -47,7 +47,7 @@
 
         <!-- Search Box -->
         <div class="mb-10 sticky top-4 z-10">
-            <input type="text" id="search-box" placeholder="🔍 在此搜索技能，如: scientific, TDD, n8n..."
+            <input type="text" id="search-box" aria-label="搜索技能" placeholder="🔍 在此搜索技能，如: scientific, TDD, n8n..."
                    class="w-full p-4 border border-border rounded-lg shadow-md focus:ring-2 focus:ring-primary focus:outline-none transition">
         </div>
 
@@ -130,10 +130,10 @@
                     {
                         title: "Xquik-dev/hermes-tweet",
                         url: "https://github.com/Xquik-dev/hermes-tweet",
-                        desc: "Hermes Agent 的 X/Twitter 技能插件，专注于时间线阅读、搜索研究、话题洞察和受确认保护的发布动作。",
-                        details: "核心技能: X/Twitter 搜索, 时间线读取, 社交研究, 内容草稿, 明确确认后的发布流程。",
-                        usage: "当您需要在 Hermes Agent 中分析 X/Twitter 讨论、跟踪话题或准备社交内容时，我会参考这个插件。",
-                        keywords: "xquik hermes tweet hermes-tweet x twitter social media research timeline search publishing"
+                        desc: "Hermes Agent 的原生 X/Twitter 插件，提供研究、读取和受确认保护的操作。Xquik is an independent third-party service. Not affiliated with X Corp. \"Twitter\" and \"X\" are trademarks of X Corp.",
+                        details: "核心工具: tweet_explore 无需 API 密钥；tweet_read 需要 XQUIK_API_KEY；tweet_action 还需要 HERMES_TWEET_ENABLE_ACTIONS=true 和明确批准。",
+                        usage: "当您需要在 Hermes Agent 中探索功能、读取 X/Twitter 数据或准备经批准的操作时，我会参考这个插件。",
+                        keywords: "xquik hermes agent tweet hermes-tweet x twitter social media explore read action approval"
                     },
                     {
                         title: "bear2u/my-skills",
@@ -171,8 +171,8 @@
                 <p class="text-muted-foreground mb-6">${sectionData.description}</p>
                 <div class="grid md:grid-cols-2 gap-6">
                     ${sectionData.items.map(item => `
-                        <div class="skill-card border bg-card text-card-foreground rounded-lg shadow-sm p-6 flex flex-col hover:shadow-xl hover:border-primary" 
-                             data-keywords="${item.keywords} ${item.title.toLowerCase()}">
+                        <div class="skill-card border bg-card text-card-foreground rounded-lg shadow-sm p-6 flex flex-col hover:shadow-xl hover:border-primary"
+                             data-search="${[item.title, item.desc, item.details, item.usage, item.keywords].join(' ').toLowerCase()}">
                             <h3 class="text-xl font-semibold mb-2">
                                 <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="hover:underline text-primary">
                                     ${item.title} 🔗
@@ -193,20 +193,12 @@
         const cards = document.querySelectorAll('.skill-card');
 
         searchBox.addEventListener('input', (e) => {
-            const searchTerm = e.target.value.toLowerCase().trim();
+            const searchTerms = e.target.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
 
             cards.forEach(card => {
-                const keywords = card.getAttribute('data-keywords');
-                if (searchTerm === '') {
-                    card.style.display = 'flex';
-                    card.classList.remove('opacity-25');
-                } else if (keywords.includes(searchTerm)) {
-                    card.style.display = 'flex';
-                    card.classList.remove('opacity-25');
-                } else {
-                    card.style.display = 'flex'; // Keep it in the layout but fade it out
-                    card.classList.add('opacity-25');
-                }
+                const searchText = card.getAttribute('data-search');
+                const matches = searchTerms.every(term => searchText.includes(term));
+                card.classList.toggle('hidden', !matches);
             });
         });
 
