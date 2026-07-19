@@ -171,8 +171,7 @@
                 <p class="text-muted-foreground mb-6">${sectionData.description}</p>
                 <div class="grid md:grid-cols-2 gap-6">
                     ${sectionData.items.map(item => `
-                        <div class="skill-card border bg-card text-card-foreground rounded-lg shadow-sm p-6 flex flex-col hover:shadow-xl hover:border-primary"
-                             data-search="${[item.title, item.desc, item.details, item.usage, item.keywords].join(' ').toLowerCase()}">
+                        <div class="skill-card border bg-card text-card-foreground rounded-lg shadow-sm p-6 flex flex-col hover:shadow-xl hover:border-primary">
                             <h3 class="text-xl font-semibold mb-2">
                                 <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="hover:underline text-primary">
                                     ${item.title} 🔗
@@ -185,6 +184,13 @@
                     `).join('')}
                 </div>
             `;
+            section.querySelectorAll('.skill-card').forEach((card, index) => {
+                const item = sectionData.items[index];
+                const searchText = [item.title, item.desc, item.details, item.usage, item.keywords]
+                    .join(' ')
+                    .toLowerCase();
+                card.setAttribute('data-search', searchText);
+            });
             skillContainer.appendChild(section);
         });
         
@@ -196,7 +202,7 @@
             const searchTerms = e.target.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
 
             cards.forEach(card => {
-                const searchText = card.getAttribute('data-search');
+                const searchText = card.getAttribute('data-search') || '';
                 const matches = searchTerms.every(term => searchText.includes(term));
                 card.classList.toggle('hidden', !matches);
             });
